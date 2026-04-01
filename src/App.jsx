@@ -11,12 +11,18 @@ import { WalletImportPrivateKey } from './components/importWalletPrivateKey';
 import { ImportWalletPhrase } from './components/importWalletPhrase';
 import { ImportWalletPublicKey } from './components/importWalletPublicKey';
 import CryptoPurchase from './components/Purchase';
+import { AuthService } from './services/AuthService';
 
 function App() {
     const [ wallet, setWallet ] = useState(null);
     const [ network, setNetwork ] = useState("");
     const [ walletMethod, setWalletMethod ] = useState('');
     const [mnemonic, setMnemonic] = useState('');
+    
+    // Auth State
+    const authService = new AuthService();
+    const [isAuthenticated, setIsAuthenticated] = useState(() => authService.isAuthenticated());
+
     function calculateSettingAsThemeString({ localStorageTheme, systemSettingDark }) {
         if (localStorageTheme !== null) {
           return localStorageTheme;
@@ -35,7 +41,14 @@ function App() {
     return (
         <div id='backGround' className={`w-full ${currentThemeSetting == 'dark' ? "bg-custom-gradient-dark" : "bg-custom-gradient-light" } transition-colors duration-200 text-[var(--color-text)] min-h-dvh h-full`}>
             <div className='max-w-7xl mx-auto'>
-                <NavBar currentThemeSetting={currentThemeSetting} setCurrentThemeSetting={setCurrentThemeSetting} />
+                <NavBar 
+                    currentThemeSetting={currentThemeSetting} 
+                    setCurrentThemeSetting={setCurrentThemeSetting} 
+                    wallet={wallet}
+                    isAuthenticated={isAuthenticated}
+                    setIsAuthenticated={setIsAuthenticated}
+                    authService={authService}
+                />
                 <BrowserRouter>
                     <Routes>
                         <Route path='/' element={<HomePage   setWalletMethod={ setWalletMethod } />} />
